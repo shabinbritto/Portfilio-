@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shabin Britto S — UI/UX Designer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue-50: #E6F1FB;
+      --blue-100: #B5D4F4;
+      --blue-400: #378ADD;
+      --blue-600: #185FA5;
+      --blue-800: #0C447C;
+      --blue-900: #042C53;
+      --text-primary: #1a1a1a;
+      --text-secondary: #5a5a5a;
+      --text-tertiary: #999;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f7f9fc;
+      --border: rgba(0,0,0,0.1);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+      background: var(--bg-primary);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--blue-600);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.75rem; }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue-600); }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 2.5rem 4rem;
+      border-bottom: 0.5px solid var(--border);
+      max-width: 800px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--blue-50);
+      color: var(--blue-800);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.04em;
+    }
+    .hero h1 {
+      font-size: 42px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    .hero h1 span { color: var(--blue-600); }
+    .hero-sub {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 540px;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--blue-600);
+      color: #fff;
+      border: none;
+      padding: 11px 28px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-primary:hover { background: var(--blue-800); }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue-600);
+      border: 0.5px solid var(--blue-600);
+      padding: 11px 28px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: var(--blue-50); }
+
+    /* SECTIONS */
+    section {
+      padding: 4rem 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .section-label {
+      font-size: 11px;
+      color: var(--blue-600);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 1.75rem;
+      color: var(--text-primary);
+    }
+
+    /* ABOUT */
+    .about-inner { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 500;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .about-text {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      max-width: 620px;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .skill-pill {
+      background: var(--blue-50);
+      color: var(--blue-800);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: var(--radius-md);
+    }
+
+    /* PROJECTS */
+    .project-card {
+      background: var(--bg-primary);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      max-width: 680px;
+      transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: var(--blue-400); }
+    .project-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .project-title { font-size: 17px; font-weight: 500; }
+    .project-badge {
+      background: var(--blue-50);
+      color: var(--blue-800);
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+    .project-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      border: 0.5px solid var(--border);
+    }
+
+    /* CONTACT */
+    .contact-card {
+      background: var(--blue-50);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      max-width: 480px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 1.25rem;
+    }
+    .contact-item:last-child { margin-bottom: 0; }
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0.5px solid var(--blue-100);
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-size: 11px;
+      color: var(--blue-600);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+    .contact-val { font-size: 14px; color: var(--blue-800); }
+    .contact-val a { color: var(--blue-600); text-decoration: none; }
+    .contact-val a:hover { text-decoration: underline; }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 2.5rem;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      .hero { padding: 3rem 1.25rem 2.5rem; }
+      .hero h1 { font-size: 28px; }
+      section { padding: 2.5rem 1.25rem; }
+      .contact-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#home">Shabin Britto</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section id="home" style="border-bottom:0.5px solid var(--border);">
+  <div class="hero" style="border-bottom:none;padding-bottom:0;">
+    <div class="hero-tag">UI/UX Designer</div>
+    <h1>Hi, I'm <span>Shabin Britto S</span></h1>
+    <p class="hero-sub">I craft clean, intuitive digital experiences that put users first — blending thoughtful design with technical understanding to build products that feel effortless.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View my work</a>
+      <a href="#contact" class="btn-outline">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="section-title">Who I am</div>
+  <div class="about-inner">
+    <div class="avatar">SB</div>
+    <p class="about-text">I'm Shabin Britto S, a UI/UX Designer with a strong foundation in both design and programming. I'm passionate about solving real-world problems through thoughtful interfaces and user-centered thinking. With hands-on experience in languages like Java, Python, C, and C++, I bridge the gap between design and development — creating experiences that are not only beautiful but technically sound. I thrive on turning complex ideas into simple, elegant solutions that genuinely help people.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-label">Skills</div>
+  <div class="section-title">What I work with</div>
+  <div class="skills-grid">
+    <div class="skill-pill">Java</div>
+    <div class="skill-pill">Python</div>
+    <div class="skill-pill">C</div>
+    <div class="skill-pill">C++</div>
+    <div class="skill-pill">HTML</div>
+    <div class="skill-pill">MySQL</div>
+    <div class="skill-pill">UI/UX Design</div>
+    <div class="skill-pill">Wireframing</div>
+    <div class="skill-pill">Prototyping</div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">Projects</div>
+  <div class="section-title">Things I've built</div>
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-title">Second Hand Students Marketplace</span>
+      <span class="project-badge">Featured project</span>
+    </div>
+    <p class="project-desc">A platform designed to help students buy and sell second-hand products within their campus community. It reduces waste, saves money, and builds a trusted peer-to-peer marketplace tailored specifically for student needs.</p>
+    <div class="project-tags">
+      <span class="tag">HTML</span>
+      <span class="tag">MySQL</span>
+      <span class="tag">Java</span>
+      <span class="tag">UI/UX Design</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="section-title">Let's connect</div>
+  <div class="contact-card">
+    <div class="contact-item">
+      <div class="contact-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.5">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="M2 7l10 7 10-7"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val"><a href="mailto:m.shabinbritto@gmail.com">m.shabinbritto@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="1.5">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+          <rect x="2" y="9" width="4" height="12"/>
+          <circle cx="4" cy="4" r="2"/>
+        </svg>
+      </div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-val"><a href="https://www.linkedin.com/in/shabin-britto-1abb88364" target="_blank">linkedin.com/in/shabin-britto</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Shabin Britto S — Designed with care</footer>
+
+</body>
+</html>
